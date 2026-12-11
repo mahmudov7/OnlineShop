@@ -6,49 +6,49 @@ using Npgsql;
 
 namespace Infrastructure.Repositories;
 
-public class CategoryRepository : ICategoryRepository
+public class CategoryRepository() : ICategoryRepository
 {
-    public void AddCategory(Category category)
+
+    public async Task AddCategory(Category category)
     {
         using var con = Database.Connection();
         con.Open();
         var sql="insert into categories (name) values(@name)";
-        con.Execute(sql,new {category.Name});
+        await con.ExecuteAsync(sql,new {category.Name});
     }
 
-    public void DelateCategory(int id)
+    public async Task DelateCategory(int id)
     {
         using var con=Database.Connection();
         con.Open();
         var sql = "Delete from categories where id = @id";
-        con.Execute(sql,new {id});
+        await con.ExecuteAsync(sql,new {id});
         
     }
 
-    public List<Category> GetCategories()
+    public async Task<List<Category>> GetCategories()
     {
         using var con= Database.Connection();
         con.Open();
         var sql="select * from categories";
-        var categories=con.Query<Category>(sql).ToList();
-        return categories;
+        var categories=await con.QueryAsync<Category>(sql);
+        return categories.ToList();
     }
 
-    public Category GetCategpry(int id)
+    public async Task<Category> GetCategpry(int id)
     {
         using var con = Database.Connection();
         con.Open();
         var sql = "select * from categories where id = @id";
-        var category = con.QueryFirstOrDefault(sql,new {id});
+        var category = await con.QueryFirstOrDefaultAsync(sql,new {id});
         return category;
     }
 
-    public void UpdateCategory(Category category)
+    public async Task UpdateCategory(Category category)
     {
         using var conn=Database.Connection();
         conn.Open();
         var sql = "update categories set name = @name where id=@id";
-        conn.Execute(sql,category);
+        await conn.ExecuteAsync(sql,category);
     }
-
 }

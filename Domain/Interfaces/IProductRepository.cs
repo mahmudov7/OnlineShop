@@ -4,9 +4,9 @@ namespace Domain.Interfaces;
 
 public interface IProductRepository
 {
-    void AddProduct(Product product);
-    void UpdateProduct(Product product);
-    void DelateProduct(int id);
-    void GetProduct(int id);
-    List<Product> GetProducts();
+    Task AddProduct(Product product);
+    Task UpdateProduct(Product product);
+    Task DelateProduct(int id);
+    Task<Product> GetProduct(int id);
+    Task<List<Product>> GetProducts();
 }

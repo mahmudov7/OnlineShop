@@ -4,9 +4,9 @@ namespace Domain.Interfaces;
 
 public interface ICategoryRepository
 {
-    void AddCategory(Category category);
-    void UpdateCategory(Category category);
-    void DelateCategory(int id);
-    Category GetCategpry(int id);
-    List<Category> GetCategories();
+    Task AddCategory(Category category);
+    Task UpdateCategory(Category category);
+    Task DelateCategory(int id);
+    Task<Category> GetCategpry(int id);
+    Task<List<Category>> GetCategories();
 }
