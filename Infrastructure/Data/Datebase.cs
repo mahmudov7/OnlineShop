@@ -1,13 +1,11 @@
+using System.Data;
 using Npgsql;
 
 namespace Infrastructure.Data;
 
-
-public static class Database
+public class ApplicationDbContext
 {
-    private static readonly string connectionString = "Host=localhost;Port=5432;Database=OnlineShop;Username=postgres;Password=1234";
-    public static NpgsqlConnection Connection()
-    {
-        return new NpgsqlConnection(connectionString);
-    }
+    private readonly string _connectionString = "Host=localhost;Port=5432;Database=OnlineShop;Username=postgres;Password=1234";
+
+    public IDbConnection Connection()=> new NpgsqlConnection(_connectionString);
 }

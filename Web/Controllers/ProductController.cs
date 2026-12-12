@@ -1,3 +1,4 @@
+using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Repositories;
 using Microsoft.AspNetCore.Mvc;
@@ -6,9 +7,9 @@ namespace Web.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ProductController : ControllerBase
+public class ProductController(IProductRepository productRepository) : ControllerBase
 {
-     private readonly ProductRepository repository = new ProductRepository();
+     private readonly IProductRepository repository = productRepository;
 
     [HttpGet]
     public async Task<List<Product>> GetProducts()

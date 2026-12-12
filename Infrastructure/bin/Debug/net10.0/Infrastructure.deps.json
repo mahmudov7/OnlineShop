@@ -8,9 +8,9 @@
     ".NETCoreApp,Version=v10.0": {
       "Infrastructure/1.0.0": {
         "dependencies": {
+          "Dapper": "2.1.100",
           "Domain": "1.0.0",
-          "Npgsql": "11.0.0",
-          "Dapper": "2.1.100"
+          "Npgsql": "11.0.0"
         },
         "runtime": {
           "Infrastructure.dll": {}
@@ -20,7 +20,8 @@
         "runtime": {
           "lib/net10.0/Dapper.dll": {
             "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.1.100.6272"
+            "fileVersion": "2.1.100.6272",
+            "localPath": "Dapper.dll"
           }
         }
       },
@@ -28,7 +29,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.26.53018",
+            "localPath": "Microsoft.Extensions.DependencyInjection.Abstractions.dll"
           }
         }
       },
@@ -40,7 +42,8 @@
         "runtime": {
           "lib/net10.0/Microsoft.Extensions.Logging.Abstractions.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.26.53018",
+            "localPath": "Microsoft.Extensions.Logging.Abstractions.dll"
           }
         }
       },
@@ -52,7 +55,8 @@
         "runtime": {
           "lib/net10.0/Npgsql.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.0.0"
+            "fileVersion": "11.0.0.0",
+            "localPath": "Npgsql.dll"
           }
         }
       },
@@ -60,7 +64,8 @@
         "runtime": {
           "lib/net10.0/System.Diagnostics.DiagnosticSource.dll": {
             "assemblyVersion": "11.0.0.0",
-            "fileVersion": "11.0.26.53018"
+            "fileVersion": "11.0.26.53018",
+            "localPath": "System.Diagnostics.DiagnosticSource.dll"
           }
         }
       },

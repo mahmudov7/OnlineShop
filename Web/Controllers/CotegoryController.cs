@@ -1,3 +1,4 @@
+using Domain.Interfaces;
 using Domain.Models;
 using Infrastructure.Repositories;
 using Microsoft.AspNetCore.Http.HttpResults;
@@ -7,9 +8,9 @@ namespace Web.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class CategoriesController: ControllerBase
+public class CategoriesController(ICategoryRepository categoryRepository): ControllerBase
 {
-    private readonly CategoryRepository repository = new CategoryRepository();
+    private readonly ICategoryRepository repository = categoryRepository;
 
     [HttpGet]
     public async Task<List<Category>> GetCategories()
